@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toytech</title>
+<meta name="application-name" content="Toytech">
+<meta property="og:site_name" content="Toytech">
+<meta property="og:title" content="Toytech">
 <meta name="description" content="Toytech supplies and installs solar panels, hybrid inverters and lithium batteries with nationwide delivery in Nigeria.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -130,11 +133,22 @@
   .kits-grid { display: grid; gap: 40px; align-items: center; grid-template-columns: minmax(0, 1fr); }
   .kits h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); font-weight: 800; letter-spacing: -0.02em; }
   .kits .copy p { margin-top: 18px; max-width: 52ch; color: #25392d; font-size: 1.08rem; }
-  .collage { display: grid; gap: 12px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; }
+  .collage { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .collage img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
-  .collage .tall { grid-row: 1 / span 2; aspect-ratio: 3 / 4; }
   .collage .sq { aspect-ratio: 1 / 1; }
   @media (min-width: 900px) { .kits-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; } }
+
+  /* Lithium batteries */
+  .batt { background: #fff; border-top: 1px solid var(--line); }
+  .batt .head { max-width: 66ch; }
+  .batt .cta-row { margin-top: 24px; }
+  .batt-grid { display: grid; gap: 20px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .batt-grid figure { margin: 0; }
+  .batt-grid button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 6px; overflow: hidden; }
+  .batt-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; transition: transform .35s ease; }
+  .batt-grid button:hover img { transform: scale(1.03); }
+  .batt-grid figcaption { margin-top: 8px; font-size: .92rem; line-height: 1.4; color: var(--muted); }
+  @media (min-width: 900px) { .batt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; } }
 
   /* Order steps */
   .steps { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); counter-reset: step; }
@@ -172,6 +186,8 @@
   .copy-btn { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.4); border-radius: 8px; padding: 8px 14px; font: 600 .92rem var(--text); cursor: pointer; }
   .copy-btn:hover { background: rgba(255,255,255,.1); }
   .num-note { margin-top: 10px; font-size: .92rem; color: rgba(255,255,255,.7); }
+  .mail { margin-top: 20px; font-size: 1.05rem; overflow-wrap: anywhere; }
+  .mail a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
   .form { background: #fff; color: var(--ink); border-radius: 8px; padding: clamp(20px, 3vw, 32px); display: grid; gap: 18px; }
   .form h3 { font-size: 1.35rem; font-weight: 700; }
@@ -200,7 +216,6 @@
     .gallery img { transition: none; }
   }
 </style>
-
 </head>
 <body>
 
@@ -210,6 +225,7 @@
     <nav class="nav" aria-label="Sections">
       <a href="#services">What we do</a>
       <a href="#kits">Compact kits</a>
+      <a href="#batteries">Batteries</a>
       <a href="#order">How to order</a>
       <a href="#work">Our work</a>
     </nav>
@@ -279,8 +295,16 @@
             <p>Camera installation for homes and businesses.</p>
           </article>
           <article class="svc">
-            <h3>Electronic services</h3>
-            <p>Electronic repairs and builds, including charge controllers and battery packs.</p>
+            <h3>Electronics and robotics</h3>
+            <p>Embedded systems and robotics, plus electronic components and appliances for sale.</p>
+          </article>
+          <article class="svc">
+            <h3>Solar design and sizing</h3>
+            <p>We work out how many panels, how big an inverter and how much battery you need before you buy.</p>
+          </article>
+          <article class="svc">
+            <h3>Lithium battery design</h3>
+            <p>Custom lithium battery packs built to your voltage and capacity.</p>
           </article>
         </div>
       </div>
@@ -295,7 +319,8 @@
           <p>A shop counter, a few lights or a phone charging point does not need a rooftop array. Toytech builds compact solar kits with a charge controller, a battery gauge and ready wiring, and assembles lithium battery packs from individual cells.</p>
         </div>
         <div class="collage">
-          <img class="tall" src="img/cells.jpg" alt="Lithium cell packs welded together with nickel strips on a workbench" width="755" height="1000" loading="lazy">
+          <img class="sq" src="img/kit-bulbs.jpg" alt="Small solar panel powering three bright bulbs from a compact controller box with a battery gauge" width="750" height="1000" loading="lazy">
+          <img class="sq" src="img/cells.jpg" alt="Lithium cell packs welded together with nickel strips on a workbench" width="755" height="1000" loading="lazy">
           <img class="sq" src="img/kit-card.jpg" alt="Compact solar kit with a charge controller, battery gauge and Toytech card" width="675" height="900" loading="lazy">
           <img class="sq" src="img/kit-3000va.jpg" alt="Solar kit with a charge controller and 3000VA inverter in front of a panel carton" width="675" height="900" loading="lazy">
         </div>
@@ -303,6 +328,43 @@
     </div>
   </section>
 
+  <section class="sec batt" id="batteries">
+    <div class="wrap">
+      <div class="head">
+        <h2>Lithium batteries built in Nigeria</h2>
+        <p>Toytech designs and assembles lithium battery packs in its own workshop, from individual cells to a finished case with a battery management board. Tell us the voltage and capacity you need and we will quote you.</p>
+        <div class="cta-row">
+          <a class="btn btn-wa" href="https://wa.me/2348086546243?text=Hello%20Toytech%2C%20I%20would%20like%20to%20ask%20about%20a%20lithium%20battery." target="_blank" rel="noopener">Ask about a battery</a>
+        </div>
+      </div>
+      <div class="batt-grid">
+        <figure>
+          <button type="button" data-cap="Lithium cells stacked and ready for assembly"><img src="img/batt-cells.jpg" alt="Grey cylindrical lithium cells stacked on a workbench next to a Toytech card" width="200" height="400" loading="lazy"></button>
+          <figcaption>Lithium cells ready for assembly</figcaption>
+        </figure>
+        <figure>
+          <button type="button" data-cap="Cells welded into a pack with nickel strip"><img src="img/batt-pack.jpg" alt="Teal lithium cells joined with nickel strip and wrapped in plastic film" width="200" height="400" loading="lazy"></button>
+          <figcaption>Cells welded into a pack with nickel strip</figcaption>
+        </figure>
+        <figure>
+          <button type="button" data-cap="Battery pack with a battery management board fitted"><img src="img/batt-bms.jpg" alt="Green lithium cell pack with a battery management board and sense wires on top" width="200" height="400" loading="lazy"></button>
+          <figcaption>Pack with a battery management board fitted</figcaption>
+        </figure>
+        <figure>
+          <button type="button" data-cap="Four cells linked with busbars and a management board inside the case"><img src="img/batt-inside.jpg" alt="Open white case showing four large cells linked with busbars, a blue board and a management board with wiring" width="200" height="400" loading="lazy"></button>
+          <figcaption>Cells, busbars and management board inside the case</figcaption>
+        </figure>
+        <figure>
+          <button type="button" data-cap="Finished battery case with a voltage display"><img src="img/batt-box.jpg" alt="White battery case with red and black terminals and a red voltage display on the front" width="200" height="400" loading="lazy"></button>
+          <figcaption>Finished battery with a voltage display</figcaption>
+        </figure>
+        <figure>
+          <button type="button" data-cap="Two finished battery boxes with charge controllers and gauges"><img src="img/batt-pair.jpg" alt="Two white battery boxes with solar charge controllers, Toytech labels and green charge gauges" width="200" height="400" loading="lazy"></button>
+          <figcaption>Finished batteries with charge controller and gauge</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
   <section class="sec" id="order">
     <div class="wrap">
       <div class="head">
@@ -357,22 +419,23 @@
           <button type="button" data-cap="Inverter, protection box and LiFePO4 battery"><img src="img/install-lifepo4.jpg" alt="Inverter mounted on a yellow wall above a protection box and an orange and black lithium battery" width="750" height="1000" loading="lazy"></button>
           <figcaption>Inverter, protection box and LiFePO4 battery</figcaption>
         </figure>
+        
+        <figure>
+          <button type="button" data-cap="2000VA hybrid inverter with a protection box and battery box"><img src="img/install-sako.jpg" alt="White 2000VA hybrid inverter on a wall beside a protection box and a white battery box" width="750" height="1000" loading="lazy"></button>
+          <figcaption>2000VA hybrid inverter with a protection box and battery box</figcaption>
+        </figure>
+        <figure>
+          <button type="button" data-cap="Charge controller and 3000VA inverter mounted on a wall"><img src="img/install-wall2.jpg" alt="Solar charge controller and a 3000VA inverter mounted on a wall panel beside a changeover switch" width="756" height="892" loading="lazy"></button>
+          <figcaption>Charge controller and 3000VA inverter mounted on a wall</figcaption>
+        </figure>
         <figure>
           <button type="button" data-cap="Hybrid inverter with a wall-mounted lithium battery"><img src="img/install-sunmagic.jpg" alt="Gold hybrid inverter above a wall-mounted lithium battery with a technician beside it" width="750" height="1000" loading="lazy"></button>
           <figcaption>Hybrid inverter with a wall-mounted lithium battery</figcaption>
         </figure>
         <figure>
-              <button type="button" data-cap="Small solar kit powering three bulbs"><img src="img/kit-bulbs.jpg" alt="Small solar panel powering three bright bulbs" width="750" height="1000" loading="lazy"></button>
-              <figcaption>Small solar kit powering three bulbs</figcaption>
-         </figure>
-         <figure>
-             <button type="button" data-cap="Solar inverter, breaker box and a 5.12kWh wall-mounted battery"><img src="img/ead.jpg" alt="Solar inverter and breaker box above a 5.12kWh lithium battery" width="750" height="1000" loading="lazy"></button>
-             <figcaption>Solar inverter, breaker box and a 5.12kWh wall-mounted battery</figcaption>
-          </figure>
-          <figure>
-              <button type="button" data-cap="Solar panel"><img src="img/panel.jpg" alt="Solar panel" width="750" height="1000" loading="lazy"></button>
-              <figcaption>Solar panel</figcaption>
-             </figure>
+          <button type="button" data-cap="6.2kW inverter with a 5.12kWh wall-mounted battery"><img src="img/install-bread-5kwh.jpg" alt="Solar inverter above a protection box and a 5.12kWh lithium battery on a white wall" width="767" height="1000" loading="lazy"></button>
+          <figcaption>6.2kW inverter with a 5.12kWh wall-mounted battery</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -385,10 +448,10 @@
           <p>Fill in the form and it opens a ready-written WhatsApp message to Toytech. You can also message us directly.</p>
           <div class="num">
             <span class="num-text" id="num">0808 654 6243</span>
-            <p style="margin-top:20px"><a href="mailto:busaritoheeb56@gmail.com" style="text-decoration:underline">busaritoheeb56@gmail.com</a></p>
             <button type="button" class="copy-btn" id="copy">Copy number</button>
           </div>
           <p class="num-note" id="copy-note" aria-live="polite">WhatsApp and calls</p>
+          <p class="mail">Email: <a href="https://mail.google.com/mail/?view=cm&amp;to=busaritoheeb56@gmail.com&amp;su=Solar%20enquiry" target="_blank" rel="noopener">busaritoheeb56@gmail.com</a></p>
         </div>
 
         <form class="form" id="quote" autocomplete="off">
@@ -434,7 +497,7 @@
     </div>
     <div>
       WhatsApp and calls: 0808 654 6243<br>
-      Email: <a href="mailto:busaritoheeb56@gmail.com">busaritoheeb56@gmail.com</a><br>
+      Email: <a href="https://mail.google.com/mail/?view=cm&amp;to=busaritoheeb56@gmail.com&amp;su=Solar%20enquiry" target="_blank" rel="noopener">busaritoheeb56@gmail.com</a><br>
       <a href="https://www.tiktok.com/@toytech001" target="_blank" rel="noopener">TikTok @toytech001</a>
     </div>
   </div>
@@ -495,7 +558,7 @@
 
   // Gallery lightbox
   var lb = el("lb");
-  document.querySelectorAll(".gallery button").forEach(function (b) {
+  document.querySelectorAll(".gallery button, .batt-grid button").forEach(function (b) {
     b.addEventListener("click", function () {
       var img = b.querySelector("img");
       el("lb-img").src = img.src;
